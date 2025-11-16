@@ -1,59 +1,86 @@
-import { Tabs } from 'expo-router';
+import { Tabs, useRouter } from 'expo-router';
 import React from 'react';
 
 import { HapticTab } from '@/components/haptic-tab';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Ionicons } from '@expo/vector-icons';
+import { TouchableOpacity } from 'react-native';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  const router = useRouter();
 
   return (
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      
+      }}
+    >
+
+      {/* ⭐ HOME TAB → OPENS MODAL */}
       <Tabs.Screen
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home-outline" color={color} size={28} />
-          ),
+
+          tabBarButton: ({ onPress, accessibilityState }) => {
+            const isSelected = accessibilityState?.selected;
+
+            return (
+              <TouchableOpacity
+                onPress={() => router.push('/modal')}
+                activeOpacity={0.7}
+                style={{
+                  flex: 1,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Ionicons
+                  name="home-outline"
+                  size={28}
+                  color={isSelected ? Colors[colorScheme ?? 'light'].tint : '#888'}
+                />
+              </TouchableOpacity>
+            );
+          },
         }}
       />
 
+      {/* EXPLORE */}
       <Tabs.Screen
         name="explore"
         options={{
           title: 'Explore',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="paper-plane-outline" color={color} size={28} />
+          tabBarButton: HapticTab,
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="paper-plane-outline" size={28} color={color} />
           ),
         }}
       />
 
+      {/* CLOTHES */}
       <Tabs.Screen
         name="clothes"
         options={{
           title: 'Clothes',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="shirt-outline" color={color} size={28} />
+          tabBarButton: HapticTab,
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="shirt-outline" size={28} color={color} />
           ),
         }}
       />
 
-      {/* ✅ Settings Tab */}
+      {/* SETTINGS */}
       <Tabs.Screen
         name="settings"
         options={{
           title: 'Settings',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="settings-outline" color={color} size={28} />
+          tabBarButton: HapticTab,
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="settings-outline" size={28} color={color} />
           ),
         }}
       />

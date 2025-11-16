@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": false,
   "main": "expo-router/entry",
-  "homepage": "https://andhre143.github.io/RainSensor",
+
+  "homepage": "https://katsubalabat-hue.github.io/RainSensor",
 
   "scripts": {
     "start": "expo start",
