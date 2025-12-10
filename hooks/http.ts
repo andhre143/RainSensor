@@ -1,0 +1,13 @@
+// hooks/http.ts
+import axios from 'axios';
+
+const api = axios.create({
+  baseURL: 'https://citc-ustpcdo.com/api/v1/', // ⚡ important!
+  timeout: 10000,
+  headers: {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+  },
+});
+
+export default api;

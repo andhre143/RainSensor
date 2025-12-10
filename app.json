@@ -8,19 +8,17 @@
     "scheme": "rainsensor",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
-
     "ios": {
       "supportsTablet": true
     },
-
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/cloudrain.jpg"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.andhre143.RainSensor"
     },
-
     "web": {
       "output": "static",
       "favicon": "./assets/images/cloudrain.jpg",
@@ -30,7 +28,6 @@
         "basePath": "/RainSensor"
       }
     },
-
     "plugins": [
       "expo-router",
       [
@@ -46,14 +43,16 @@
         }
       ]
     ],
-
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
     },
-
     "extra": {
-      "homepage": "https://andhre143.github.io/RainSensor"
+      "homepage": "https://andhre143.github.io/RainSensor",
+      "router": {},
+      "eas": {
+        "projectId": "ecb0ce30-d466-4e21-9a68-30554273ec78"
+      }
     }
   }
 }

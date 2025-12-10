@@ -77,7 +77,7 @@ export default function ModalHomeScreen() {
             <Ionicons name="shirt-outline" size={40} color="#FF9800" />
           </View>
           <View style={styles.cardContent}>
-            <ThemedText style={styles.cardTitle}>Clothes Status</ThemedText>
+            <ThemedText style={styles.cardTitle}>Clothes Machine Status</ThemedText>
             <ThemedText style={styles.cardSubtitle}>
               Monitor drying conditions
             </ThemedText>
